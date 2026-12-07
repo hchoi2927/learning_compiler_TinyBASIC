@@ -1,0 +1,7 @@
+10 PRINT "Number Game 1-25"
+20 INPUT G 
+30 IF G=10 THEN GOTO 60
+40 PRINT "Try again!"
+50 GOTO 20
+60 PRINT "Correct!"
+70 END 
