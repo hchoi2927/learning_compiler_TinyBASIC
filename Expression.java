@@ -40,3 +40,15 @@ class BinaryExpression implements Expression { // holds right and left side with
         return "(" + left + " " + op + " " + right + ")";
     }
 }
+
+class StringExpression implements Expression {
+    String txt;
+
+    StringExpression(String text) {
+        this.txt = text;
+    }
+
+    public String toString() {
+        return "\"" + txt + "\"";
+    }
+}
