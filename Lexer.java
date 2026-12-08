@@ -79,15 +79,40 @@ public class Lexer {
 }
 
     private void number() {
-        while ()
+        while (Character.isDigit(peek()))
+            next();
+
+        addToken(TokenType.NUMBER);
     }
 
     private void string() {
-        // TODO
-    }
+        while (peek() != '"' && peek() != '\n' && !isAtEnd) //must be able to include spaces in string**
+            next();
 
+        if (peek() != '"') 
+        throw new RuntimeException("Line " + line + ": missing closing quotation"); //error catch
+
+        next(); //reads closing quote
+
+        addToken(TokenType.STRING);
+    }
+    //Note: remember to take off quotations later!!!
+
+    //read token, then check with KEYWORDS
     private void word() {
-        // TODO
+        while (Character.isLetter(peek()))
+            next();
+
+        String text = source.substring(start, current);
+
+        if(KEYWORDS.contain(text))
+            addToken(KEYWORDS.get(text)); 
+
+        else if (text.length() == 1)
+            addToken(TokenType.VARIABLE);
+
+        else
+            throw new RuntimeException("Line " + line + ": unknown word '" + text + "'");
     }
 
 
