@@ -23,6 +23,12 @@ class LET_statement extends Statement {
 class PRINT_statement extends Statement {
     List<Expression> items;
 
+    public PRINT_statement(List<Expression> i, int line)
+    {
+        items = i;
+        this.lineNum = line;
+    }
+
     public String toString() {
         String result = lineNum + " PRINT ";
         for (int i = 0; i < items.size(); i++) {
@@ -44,7 +50,7 @@ class INPUT_statement extends Statement{
      }
 
      public String toString(){
-        return "INPUT " + "name"; 
+        return "INPUT " + name; 
      }
 }
 
@@ -64,22 +70,29 @@ class IF_statement extends Statement{
 
     public String toString ()
     {
-        return "IF" + left + op + right + "THEN" + line;
+        return "IF " + left + " " + op + " " + right + " THEN GOTO " + line;
     }
 }
 
 class GoTo_statement extends Statement{
-    int lineNum;
+int jump; 
+    public GoTo_statement(int line, int num){
+        this.lineNum = line;
+        this.jump = num; 
+    }
 
-    public GoTo_statement(int line){
-        lineNum = line;
+    public String toString() {
+        return lineNum + " GOTO " + jump;
     }
 }
 
-class END_statement extends Statement{
-    int lineNum;
-    
+class END_statement extends Statement{  
+
     END_statement(int line) {
         this.lineNum = line;
+    }
+
+    public String toString() {
+        return lineNum + " END";
     }
 }
