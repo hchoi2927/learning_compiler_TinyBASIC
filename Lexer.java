@@ -24,13 +24,13 @@ public class Lexer {
     public List<Token> scanTokens() {
         while (!AtEnd()) {
             start = current;
-            scanToken();
+            scanOne();
         }
         tokens.add(new Token(TokenType.EOF, "", line)); //when nothing left to read in the file. Read as End Of File on current line. 
         return tokens;
     }
 
-   private void scanToken() {
+   private void scanOne() {
     char c = next();
 
     //basic operations
@@ -74,12 +74,12 @@ public class Lexer {
     else if (Character.isLetter(c)) 
         word();
 
-    //handles unexpected character
+    //handles unexpected character: where and what?
     else throw new RuntimeException("Line " + line + ": unexpected character '" + c + "'");
 }
 
     private void number() {
-        // TODO
+        while ()
     }
 
     private void string() {
