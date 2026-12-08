@@ -5,7 +5,7 @@ interface Expression {
 class NumberExpression implements Expression {
     int value;
 
-    NumberExpr(int value) {
+    NumberExpression(int value) {
         this.value = value;
     }
 
@@ -16,35 +16,42 @@ class NumberExpression implements Expression {
 
 class BinaryExpression implements Expression {
     Expression left;
-    char op;
+    char c;
     Expression right;
 
-    BinaryExpression(Expression left, char op, Expression right) {
+    BinaryExpression(Expression left, char c, Expression right) {
         this.left = left;
-        this.op = op;
+        this.c = c;
         this.right = right;
     }
 
     public int evaluate() {
         int a = left.evaluate();
         int b = right.evaluate();
-        if (op == '+') return a + b;
-        if (op == '-') return a - b;
-        if (op == '*') return a * b;
-        if (op == '/') return a / b;
-        throw new RuntimeException("Unknown operator " + op);
+        if (c == '+') return a + b;
+        if (c == '-') return a - b;
+        if (c == '*') return a * b;
+        if (c == '/') return a / b;
+        throw new RuntimeException("Unknown operator " + c);
     }
 }
 
 public class TreePractice {
     public static void main(String[] args) {
         // the tree for 2 + 3 * 4
-        Expr tree = new BinaryExpr(
-            new NumberExpr(2),
+        Expression tree = new BinaryExpression(
+            new NumberExpression(2),
             '+',
-            new BinaryExpr(new NumberExpr(3), '*', new NumberExpr(4))
+            new BinaryExpression(new NumberExpression(3), '*', new NumberExpression(4))
+        );
+
+        Expression a = new BinaryExpression(
+        new BinaryExpression( new NumberExpression(2), '+', new NumberExpression(3)),
+        '*',
+        new NumberExpression(4)
         );
 
         System.out.println(tree.evaluate());
+        System.out.println(a.evaluate());
     }
 }
