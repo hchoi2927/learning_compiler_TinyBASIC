@@ -12,7 +12,7 @@ public class Parser {
         if(currentCheck(TokenType.NUMBER))
             return new NumberExpression(Integer.parseInt(previous().text));
 
-        if (match(TokenType.VAR))
+        if (currentCheck(TokenType.VAR))
         return new VariableExpression(previous().text);
 
         throw new RuntimeException("Line " + peek().line + ": num or var expected");
@@ -40,6 +40,8 @@ public class Parser {
             Expression right = term();
             left = new BinaryExpression(left, op, right);
         }
+
+        return left;
     }
 
 
@@ -56,7 +58,7 @@ public class Parser {
     }
 
     private Token next(){
-        if(!atEnd)
+        if(atEnd() == false)
          current++; 
 
         return previous();
