@@ -1,7 +1,7 @@
 public interface Expression {
 }
 
-class NumberExpression implements Expression {
+class NumberExpression implements Expression { //number node
     int value;
 
     NumberExpression(int value) {
@@ -13,7 +13,7 @@ class NumberExpression implements Expression {
     }
 }
 
-class VariableExpression implements Expression {
+class VariableExpression implements Expression { //store variable
     String name;
 
     VariableExpression(String name) {
