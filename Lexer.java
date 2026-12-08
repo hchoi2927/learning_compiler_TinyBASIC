@@ -22,49 +22,60 @@ public class Lexer {
     }
 
     public List<Token> scanTokens() {
-        while (!isAtEnd()) {
+        while (!AtEnd()) {
             start = current;
             scanToken();
         }
-        tokens.add(new Token(TokenType.EOF, "", line));
+        tokens.add(new Token(TokenType.EOF, "", line)); //when nothing left to read in the file. Read as End Of File on current line. 
         return tokens;
     }
 
-    private void scanToken() {
-        char c = advance();
-        switch (c) {
-            case '+': addToken(TokenType.PLUS); break;
-            case '-': addToken(TokenType.MINUS); break;
-            case '*': addToken(TokenType.STAR); break;
-            case '/': addToken(TokenType.SLASH); break;
-            case '<': addToken(TokenType.LESS); break;
-            case '>': addToken(TokenType.GREATER); break;
-            case '=': addToken(TokenType.EQUAL); break;
-            case '(': addToken(TokenType.LEFT_PAREN); break;
-            case ')': addToken(TokenType.RIGHT_PAREN); break;
-            case ',': addToken(TokenType.COMMA); break;
+   private void scanToken() {
+    char c = next();
 
-            case ' ': case '\t': case '\r': break;   // skip spaces
+    //basic operations
+    if (c == '+') 
+        addToken(TokenType.PLUS);
+    else if (c == '-') 
+        addToken(TokenType.MINUS);
+    else if (c == '*') 
+        addToken(TokenType.MULTIPLY);
+    else if (c == '/') 
+        addToken(TokenType.DIVIDE);
 
-            case '\n':
-                addToken(TokenType.NEWLINE);
-                line++;
-                break;
+    //comparing, binary, comma, parenthesis
+    else if (c == '<') 
+        addToken(TokenType.LESS);
+    else if (c == '>') 
+        addToken(TokenType.GREATER);
+    else if (c == '=') 
+        addToken(TokenType.EQUAL);
+    else if (c == '(') 
+        addToken(TokenType.LEFT_P);
+    else if (c == ')') 
+        addToken(TokenType.RIGHT_P);
+    else if (c == ',') 
+        addToken(TokenType.COMMA);
 
-            case '"': string(); break;
+    //structural, spacing, skip**
+    else if (c == ' ' || c == '\t' || c == '\r') 
+        return;   // spaces: skip, structure & spacing
 
-            default:
-                if (Character.isDigit(c)) {
-                    number();
-                } else if (Character.isLetter(c)) {
-                    word();
-                } else {
-                    throw new RuntimeException("Line " + line + ": unexpected character '" + c + "'");
-                }
-        }
+    else if (c == '\n') { //new line
+        addToken(TokenType.NEWLINE);
+        line++;
     }
 
-    // ---------- YOU WRITE THESE ----------
+    // identifies types for each character read
+    else if (c == '"') 
+        string();
+    else if (Character.isDigit(c)) 
+        number();
+    else if (Character.isLetter(c)) 
+        word();
+
+    else throw new RuntimeException("Line " + line + ": unexpected character '" + c + "'");
+}
 
     private void number() {
         // TODO
@@ -78,21 +89,23 @@ public class Lexer {
         // TODO
     }
 
-    // ---------- helpers ----------
 
-    private char advance() {               // read a character and move forward
+    private char next() {               //move forward
         return source.charAt(current++);
     }
 
-    private char peek() {                  // look at the next character without moving
-        return isAtEnd() ? '\0' : source.charAt(current);
+    private char peek() {           //examine next char      
+       if(AtEnd())
+        return '\0'; //nothing here char
+       else
+        source.charAt(current);
     }
 
-    private boolean isAtEnd() {
+    private boolean AtEnd() { //whether or not current pointer has reached end of text
         return current >= source.length();
     }
 
-    private void addToken(TokenType type) { // save the text from start to current
+    private void addToken(TokenType type) { // save the text from start to current, creating & saving new token
         tokens.add(new Token(type, source.substring(start, current), line));
     }
 }

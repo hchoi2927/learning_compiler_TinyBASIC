@@ -1,12 +1,12 @@
 public enum TokenType {
     // values
     NUMBER, STRING, VAR,
-    // keywords
+
     PRINT, LET, INPUT, IF, THEN, GOTO, END,
-    // symbols
-    PLUS, MINUS, STAR, SLASH,
+    // operations/math
+    PLUS, MINUS, MULTIPLY, DIVIDE,
     LESS, GREATER, EQUAL,
-    LEFT_PAREN, RIGHT_PAREN, COMMA,
+    LEFT_P, RIGHT_P, COMMA,
     // structure
     NEWLINE, EOF
 }
