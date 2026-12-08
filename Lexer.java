@@ -86,7 +86,7 @@ public class Lexer {
     }
 
     private void string() {
-        while (peek() != '"' && peek() != '\n' && !isAtEnd) //must be able to include spaces in string**
+        while (peek() != '"' && peek() != '\n' && !AtEnd()) //must be able to include spaces in string**
             next();
 
         if (peek() != '"') 
@@ -105,11 +105,11 @@ public class Lexer {
 
         String text = source.substring(start, current);
 
-        if(KEYWORDS.contain(text))
+        if(KEYWORDS.containsKey(text))
             addToken(KEYWORDS.get(text)); 
 
         else if (text.length() == 1)
-            addToken(TokenType.VARIABLE);
+            addToken(TokenType.VAR);
 
         else
             throw new RuntimeException("Line " + line + ": unknown word '" + text + "'");
@@ -124,7 +124,7 @@ public class Lexer {
        if(AtEnd())
         return '\0'; //nothing here char
        else
-        source.charAt(current);
+        return source.charAt(current);
     }
 
     private boolean AtEnd() { //whether or not current pointer has reached end of text

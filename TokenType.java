@@ -4,7 +4,7 @@ public enum TokenType {
 
     PRINT, LET, INPUT, IF, THEN, GOTO, END,
     // operations/math
-    PLUS, MINUS, MULTIPLY, DIVIDE,
+    PLUS, MINUS, MULTIPLY, DIVIDE,  
     LESS, GREATER, EQUAL,
     LEFT_P, RIGHT_P, COMMA,
     // structure
