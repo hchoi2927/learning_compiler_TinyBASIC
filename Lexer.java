@@ -74,6 +74,7 @@ public class Lexer {
     else if (Character.isLetter(c)) 
         word();
 
+    //handles unexpected character
     else throw new RuntimeException("Line " + line + ": unexpected character '" + c + "'");
 }
 
