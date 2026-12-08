@@ -25,7 +25,7 @@ class VariableExpression implements Expression { //store variable
     }
 }
 
-class BinaryExpression implements Expression {
+class BinaryExpression implements Expression { // holds right and left side with operator
     Expression left;
     char op;
     Expression right;
