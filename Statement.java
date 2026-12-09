@@ -42,35 +42,35 @@ class PRINT_statement extends Statement {
     }
 }
 
-class INPUT_statement extends Statement{
-     String name;
+class INPUT_statement extends Statement {
+    String name;
 
-     public INPUT_statement (String name){
-        this.name = name; 
-     }
+    public INPUT_statement(String name, int line) {
+        this.name = name;
+        this.lineNum = line;
+    }
 
-     public String toString(){
-        return "INPUT " + name; 
-     }
+    public String toString() {
+        return lineNum + " INPUT " + name;
+    }
 }
 
-class IF_statement extends Statement{
+class IF_statement extends Statement {
     Expression left;
     char op;
     Expression right;
-    int line;
+    int jump;
 
-    public IF_statement (Expression l, char operation, Expression r, int lineNum)
-    {
+    public IF_statement(Expression l, char operation, Expression r, int jumpTo, int line) {
         left = l;
         op = operation;
         right = r;
-        line = lineNum;
+        jump = jumpTo;
+        this.lineNum = line;
     }
 
-    public String toString ()
-    {
-        return "IF " + left + " " + op + " " + right + " THEN GOTO " + line;
+    public String toString() {
+        return lineNum + " IF " + left + " " + op + " " + right + " THEN GOTO " + jump;
     }
 }
 
