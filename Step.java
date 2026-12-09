@@ -1,5 +1,3 @@
-import java.util.*;
-
 public class Step {
     String direction; 
     int num; 
