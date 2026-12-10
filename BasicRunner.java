@@ -11,12 +11,14 @@ public class BasicRunner {
         List<Statement> program = new Parser(tokens).parseProgram();
         List<Step> code = new Compiler().compile(program);
 
-        System.out.println("=== COMPILED INSTRUCTIONS ===");
+        System.out.println("-COMPILED INSTRUCTIONS-");
         for (int i = 0; i < code.size(); i++)
+        {
             System.out.println(i + ": " + code.get(i));
+        }
 
         System.out.println();
-        System.out.println("=== RUNNING ===");
+        System.out.println("-RUNNING-");
         new VM().run(code);
     }
 }
